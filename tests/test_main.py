@@ -376,3 +376,42 @@ a:
     assert """error validating input
 b:
   length less than minimum allowed: 1 (error_type=ValueError track=ConstrainedStrValue)""" == str(exc_info.value)
+
+
+def test_abstract_method():
+    from abc import abstractmethod
+
+    class AbstractModel(BaseModel):
+        a: int
+
+        @abstractmethod
+        def foo(self):
+            pass
+
+    with pytest.raises(TypeError) as exc_info:
+        AbstractModel(a=1)
+    assert "Can't instantiate abstract class AbstractModel" in str(exc_info.value)
+
+    class ConcreteModel(AbstractModel):
+        b: str = 'x'
+
+        def foo(self):
+            return self.a
+
+    m = ConcreteModel(a='2')
+    assert m.foo() == 2
+    assert m.dict() == {'a': 2, 'b': 'x'}
+    assert list(ConcreteModel.__fields__) == ['a', 'b']
+
+
+def test_abc_mixin():
+    from abc import ABC
+
+    class Interface(ABC):
+        pass
+
+    class Model(BaseModel, Interface):
+        a: int
+
+    assert isinstance(Model(a=1), Interface)
+    assert list(Model.__fields__) == ['a']

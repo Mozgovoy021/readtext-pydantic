@@ -189,6 +189,18 @@ pydantic comes with a number of utilities for parsing or validating common objec
 
 (This script is complete, it should run "as is")
 
+Abstract Base Classes
+.....................
+
+Pydantic models can be used alongside python's
+`Abstract Base Classes <https://docs.python.org/3/library/abc.html>`_ (ABCs): ``BaseModel``'s metaclass
+inherits from ``ABCMeta``, so ``abc.abstractmethod`` works directly on models and models can also
+inherit from ``abc.ABC`` without a metaclass conflict.
+
+.. literalinclude:: examples/ex_abc.py
+
+(This script is complete, it should run "as is")
+
 Helper Functions
 ................
 
