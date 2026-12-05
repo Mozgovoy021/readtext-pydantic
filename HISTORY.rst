@@ -3,6 +3,10 @@
 History
 -------
 
+v0.6.3 (unreleased)
+...................
+* ``MetaModel`` now inherits from ``ABCMeta`` so models support abstract methods and ``abc.ABC``, #1
+
 v0.6.2 (2017-11-13)
 ...................
 * errors for invalid validator use
