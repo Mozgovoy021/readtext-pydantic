@@ -1,3 +1,4 @@
+import abc
 import json
 from typing import Any
 
@@ -376,3 +377,49 @@ a:
     assert """error validating input
 b:
   length less than minimum allowed: 1 (error_type=ValueError track=ConstrainedStrValue)""" == str(exc_info.value)
+
+
+def test_abstract_method():
+    class AbstractModel(BaseModel):
+        a: int
+
+        @abc.abstractmethod
+        def foo(self):
+            pass
+
+    assert list(AbstractModel.__fields__) == ['a']
+    with pytest.raises(TypeError) as exc_info:
+        AbstractModel(a=1)
+    assert 'abstract' in str(exc_info.value)
+    assert 'foo' in str(exc_info.value)
+
+    class ConcreteModel(AbstractModel):
+        def foo(self):
+            return self.a * 2
+
+    m = ConcreteModel(a='3')
+    assert m.a == 3
+    assert m.foo() == 6
+    assert isinstance(m, AbstractModel)
+
+
+def test_abc_mixin():
+    class Interface(abc.ABC):
+        @abc.abstractmethod
+        def foo(self):
+            pass
+
+    class Model(BaseModel, Interface):
+        a: int
+
+    with pytest.raises(TypeError):
+        Model(a=1)
+
+    class ConcreteModel(Model):
+        def foo(self):
+            return self.a
+
+    m = ConcreteModel(a=4)
+    assert m.foo() == 4
+    assert isinstance(m, Interface)
+    assert m.dict() == {'a': 4}

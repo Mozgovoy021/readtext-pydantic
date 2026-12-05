@@ -189,6 +189,17 @@ pydantic comes with a number of utilities for parsing or validating common objec
 
 (This script is complete, it should run "as is")
 
+Abstract Base Classes
+.....................
+
+pydantic's metaclass, ``MetaModel``, inherits from python's ``ABCMeta``, so models can be used as abstract base
+classes: decorate methods with ``abc.abstractmethod`` and the model can't be instantiated until a subclass
+implements them. No custom metaclass is needed.
+
+.. literalinclude:: examples/ex_abc.py
+
+(This script is complete, it should run "as is")
+
 Helper Functions
 ................
 
